@@ -1,0 +1,426 @@
+Deploy Staging	Set up job	﻿2026-11-28T01:42:38.5227110Z Current runner version: '2.338.2'
+Deploy Staging	Set up job	2026-11-28T01:42:38.5244354Z ##[group]Runner Image Provisioner
+Deploy Staging	Set up job	2026-11-28T01:42:38.5245110Z Hosted Compute Agent
+Deploy Staging	Set up job	2026-11-28T01:42:38.5245620Z Version: 20261111.635
+Deploy Staging	Set up job	2026-11-28T01:42:38.5246201Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Deploy Staging	Set up job	2026-11-28T01:42:38.5246829Z Build Date: 2026-11-11T01:49:01Z
+Deploy Staging	Set up job	2026-11-28T01:42:38.5247415Z Worker ID: {dae6f00d-421b-43a8-86b8-920d07511856}
+Deploy Staging	Set up job	2026-11-28T01:42:38.5247842Z Region: southcentralus
+Deploy Staging	Set up job	2026-11-28T01:42:38.5248661Z Cloud: Azure
+Deploy Staging	Set up job	2026-11-28T01:42:38.5249238Z ##[endgroup]
+Deploy Staging	Set up job	2026-11-28T01:42:38.5250419Z ##[group]Operating System
+Deploy Staging	Set up job	2026-11-28T01:42:38.5250932Z Ubuntu
+Deploy Staging	Set up job	2026-11-28T01:42:38.5251594Z 26.04.1
+Deploy Staging	Set up job	2026-11-28T01:42:38.5252098Z LTS
+Deploy Staging	Set up job	2026-11-28T01:42:38.5252527Z ##[endgroup]
+Deploy Staging	Set up job	2026-11-28T01:42:38.5252880Z ##[group]Runner Image
+Deploy Staging	Set up job	2026-11-28T01:42:38.5253417Z Image: ubuntu-26.04
+Deploy Staging	Set up job	2026-11-28T01:42:38.5254011Z Version: 20261122.9.1
+Deploy Staging	Set up job	2026-11-28T01:42:38.5254879Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Deploy Staging	Set up job	2026-11-28T01:42:38.5256338Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Deploy Staging	Set up job	2026-11-28T01:42:38.5257038Z ##[endgroup]
+Deploy Staging	Set up job	2026-11-28T01:42:38.5258151Z ##[group]GITHUB_TOKEN Permissions
+Deploy Staging	Set up job	2026-11-28T01:42:38.5259844Z Contents: read
+Deploy Staging	Set up job	2026-11-28T01:42:38.5260238Z Metadata: read
+Deploy Staging	Set up job	2026-11-28T01:42:38.5260898Z ##[endgroup]
+Deploy Staging	Set up job	2026-11-28T01:42:38.5262844Z Secret source: Actions
+Deploy Staging	Set up job	2026-11-28T01:42:38.5263575Z Cache mode: write
+Deploy Staging	Set up job	2026-11-28T01:42:38.5264278Z Prepare workflow directory
+Deploy Staging	Set up job	2026-11-28T01:42:38.5671831Z Prepare all required actions
+Deploy Staging	Set up job	2026-11-28T01:42:38.5705135Z Getting action download info
+Deploy Staging	Set up job	2026-11-28T01:42:38.8264825Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Deploy Staging	Set up job	2026-11-28T01:42:38.8827126Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+Deploy Staging	Set up job	2026-11-28T01:42:39.2801067Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+Deploy Staging	Set up job	2026-11-28T01:42:39.7770894Z Complete job name: Deploy Staging
+Deploy Staging	Checkout	﻿2026-11-28T01:42:39.8254720Z ##[group]Run actions/checkout@v4
+Deploy Staging	Checkout	2026-11-28T01:42:39.8255228Z with:
+Deploy Staging	Checkout	2026-11-28T01:42:39.8255525Z   repository: baharehsheikhi/acs730-coursework
+Deploy Staging	Checkout	2026-11-28T01:42:39.8257675Z   token: ***
+Deploy Staging	Checkout	2026-11-28T01:42:39.8257935Z   ssh-strict: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8258209Z   ssh-user: git
+Deploy Staging	Checkout	2026-11-28T01:42:39.8258481Z   persist-credentials: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8258780Z   clean: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8259056Z   sparse-checkout-cone-mode: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8259367Z   fetch-depth: 1
+Deploy Staging	Checkout	2026-11-28T01:42:39.8259636Z   fetch-tags: false
+Deploy Staging	Checkout	2026-11-28T01:42:39.8259915Z   show-progress: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8260188Z   lfs: false
+Deploy Staging	Checkout	2026-11-28T01:42:39.8260441Z   submodules: false
+Deploy Staging	Checkout	2026-11-28T01:42:39.8260734Z   set-safe-directory: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8261048Z   allow-unsafe-pr-checkout: false
+Deploy Staging	Checkout	2026-11-28T01:42:39.8261547Z env:
+Deploy Staging	Checkout	2026-11-28T01:42:39.8261833Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Checkout	2026-11-28T01:42:39.8262226Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Checkout	2026-11-28T01:42:39.8265508Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Checkout	2026-11-28T01:42:39.8265828Z   AWS_REGION: us-east-1
+Deploy Staging	Checkout	2026-11-28T01:42:39.8266116Z   TF_IN_AUTOMATION: true
+Deploy Staging	Checkout	2026-11-28T01:42:39.8266407Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.0136515Z Syncing repository: baharehsheikhi/acs730-coursework
+Deploy Staging	Checkout	2026-11-28T01:42:40.0137939Z ##[group]Getting Git version info
+Deploy Staging	Checkout	2026-11-28T01:42:40.0138404Z Working directory is '/home/runner/work/acs730-coursework/acs730-coursework'
+Deploy Staging	Checkout	2026-11-28T01:42:40.0139371Z [command]/usr/bin/git version
+Deploy Staging	Checkout	2026-11-28T01:42:40.0154372Z git version 2.56.1
+Deploy Staging	Checkout	2026-11-28T01:42:40.0165569Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.0173817Z Temporarily overriding HOME='/home/runner/work/_temp/a86ff33d-5c72-4328-8ac1-c159b5c4d58c' before making global git config changes
+Deploy Staging	Checkout	2026-11-28T01:42:40.0174668Z Adding repository directory to the temporary git global config as a safe directory
+Deploy Staging	Checkout	2026-11-28T01:42:40.0176958Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+Deploy Staging	Checkout	2026-11-28T01:42:40.0673251Z Deleting the contents of '/home/runner/work/acs730-coursework/acs730-coursework'
+Deploy Staging	Checkout	2026-11-28T01:42:40.0679177Z ##[group]Initializing the repository
+Deploy Staging	Checkout	2026-11-28T01:42:40.0682821Z [command]/usr/bin/git init /home/runner/work/acs730-coursework/acs730-coursework
+Deploy Staging	Checkout	2026-11-28T01:42:40.0759949Z hint: Using 'master' as the name for the initial branch. This default branch name
+Deploy Staging	Checkout	2026-11-28T01:42:40.0760585Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Deploy Staging	Checkout	2026-11-28T01:42:40.0761145Z hint: to use in all of your new repositories, which will suppress this warning,
+Deploy Staging	Checkout	2026-11-28T01:42:40.0761878Z hint: call:
+Deploy Staging	Checkout	2026-11-28T01:42:40.0762258Z hint:
+Deploy Staging	Checkout	2026-11-28T01:42:40.0762606Z hint: 	git config --global init.defaultBranch <name>
+Deploy Staging	Checkout	2026-11-28T01:42:40.0762975Z hint:
+Deploy Staging	Checkout	2026-11-28T01:42:40.0763316Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Deploy Staging	Checkout	2026-11-28T01:42:40.0763864Z hint: 'development'. The just-created branch can be renamed via this command:
+Deploy Staging	Checkout	2026-11-28T01:42:40.0764334Z hint:
+Deploy Staging	Checkout	2026-11-28T01:42:40.0764590Z hint: 	git branch -m <name>
+Deploy Staging	Checkout	2026-11-28T01:42:40.0764893Z hint:
+Deploy Staging	Checkout	2026-11-28T01:42:40.0765267Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Deploy Staging	Checkout	2026-11-28T01:42:40.0767947Z Initialized empty Git repository in /home/runner/work/acs730-coursework/acs730-coursework/.git/
+Deploy Staging	Checkout	2026-11-28T01:42:40.0775404Z [command]/usr/bin/git remote add origin https://github.com/baharehsheikhi/acs730-coursework
+Deploy Staging	Checkout	2026-11-28T01:42:40.0820122Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.0820925Z ##[group]Disabling automatic garbage collection
+Deploy Staging	Checkout	2026-11-28T01:42:40.0822687Z [command]/usr/bin/git config --local gc.auto 0
+Deploy Staging	Checkout	2026-11-28T01:42:40.0847810Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.0848306Z ##[group]Setting up auth
+Deploy Staging	Checkout	2026-11-28T01:42:40.0852116Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Staging	Checkout	2026-11-28T01:42:40.0876254Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Staging	Checkout	2026-11-28T01:42:40.1170911Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Staging	Checkout	2026-11-28T01:42:40.1196946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Staging	Checkout	2026-11-28T01:42:40.1405079Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Staging	Checkout	2026-11-28T01:42:40.1425927Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Staging	Checkout	2026-11-28T01:42:40.1625201Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Deploy Staging	Checkout	2026-11-28T01:42:40.1654550Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.1655328Z ##[group]Fetching the repository
+Deploy Staging	Checkout	2026-11-28T01:42:40.1661018Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9f46f08cda5ed7195eb4fb5fc097f00b0bfd6048:refs/remotes/origin/main
+Deploy Staging	Checkout	2026-11-28T01:42:40.7621540Z From https://github.com/baharehsheikhi/acs730-coursework
+Deploy Staging	Checkout	2026-11-28T01:42:40.7622785Z  * [new ref]         9f46f08cda5ed7195eb4fb5fc097f00b0bfd6048 -> origin/main
+Deploy Staging	Checkout	2026-11-28T01:42:40.7625926Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.7626907Z ##[group]Determining the checkout info
+Deploy Staging	Checkout	2026-11-28T01:42:40.7628177Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.7632150Z [command]/usr/bin/git sparse-checkout disable
+Deploy Staging	Checkout	2026-11-28T01:42:40.7671646Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Deploy Staging	Checkout	2026-11-28T01:42:40.7697414Z ##[group]Checking out the ref
+Deploy Staging	Checkout	2026-11-28T01:42:40.7699199Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Deploy Staging	Checkout	2026-11-28T01:42:40.8870151Z Switched to a new branch 'main'
+Deploy Staging	Checkout	2026-11-28T01:42:40.8873062Z branch 'main' set up to track 'origin/main'.
+Deploy Staging	Checkout	2026-11-28T01:42:40.8882043Z ##[endgroup]
+Deploy Staging	Checkout	2026-11-28T01:42:40.8917444Z [command]/usr/bin/git log -1 --format=%H
+Deploy Staging	Checkout	2026-11-28T01:42:40.8936960Z 9f46f08cda5ed7195eb4fb5fc097f00b0bfd6048
+Deploy Staging	Set up Terraform	﻿2026-11-28T01:42:40.9209117Z ##[group]Run hashicorp/setup-terraform@v3
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9209932Z with:
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9210496Z   terraform_version: 1.10.3
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9211247Z   cli_config_credentials_hostname: app.terraform.io
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9212202Z   terraform_wrapper: true
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9212827Z env:
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9213685Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9214536Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9223613Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9224258Z   AWS_REGION: us-east-1
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9224884Z   TF_IN_AUTOMATION: true
+Deploy Staging	Set up Terraform	2026-11-28T01:42:40.9225496Z ##[endgroup]
+Deploy Staging	Set up Terraform	2026-11-28T01:42:41.0097752Z (node:2173) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Deploy Staging	Set up Terraform	2026-11-28T01:42:41.0100788Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deploy Staging	Set up Terraform	2026-11-28T01:42:41.3439946Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/3aeea596-a2f0-4c63-80db-f2aa5e00a719
+Deploy Staging	Configure AWS	﻿2026-11-28T01:42:41.7812593Z ##[group]Run aws-actions/configure-aws-credentials@v4
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7812826Z with:
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7813063Z   aws-access-key-id: ***
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7813259Z   aws-secret-access-key: ***
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815034Z   aws-session-token: ***
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815179Z   aws-region: us-east-1
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815321Z   audience: sts.amazonaws.com
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815475Z   output-env-credentials: true
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815615Z env:
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815746Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7815931Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7817697Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7817834Z   AWS_REGION: us-east-1
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7817973Z   TF_IN_AUTOMATION: true
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7818186Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/ffcc9c6b-4ab4-4eda-b06e-68f4e5efabc4
+Deploy Staging	Configure AWS	2026-11-28T01:42:41.7818438Z ##[endgroup]
+Deploy Staging	Configure AWS	2026-11-28T01:42:42.0074146Z Proceeding with IAM user credentials
+Deploy Staging	Terraform format check	﻿2026-11-28T01:42:42.0185559Z ##[group]Run terraform fmt -check -recursive assignment1/terraform
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0185894Z ^[[36;1mterraform fmt -check -recursive assignment1/terraform^[[0m
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0215486Z shell: /usr/bin/bash -e {0}
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0215646Z env:
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0215921Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0216119Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0218288Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0218427Z   AWS_REGION: us-east-1
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0218561Z   TF_IN_AUTOMATION: true
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0218770Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/ffcc9c6b-4ab4-4eda-b06e-68f4e5efabc4
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0219045Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Staging	Terraform format check	2026-11-28T01:42:42.0219184Z ##[endgroup]
+Deploy Staging	Initialize staging	﻿2026-11-28T01:42:42.2125712Z ##[group]Run terraform init -input=false
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2126015Z ^[[36;1mterraform init -input=false^[[0m
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2155213Z shell: /usr/bin/bash -e {0}
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2155377Z env:
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2155707Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2155913Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2157781Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2157922Z   AWS_REGION: us-east-1
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2158056Z   TF_IN_AUTOMATION: true
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2158263Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/ffcc9c6b-4ab4-4eda-b06e-68f4e5efabc4
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2158492Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2158634Z ##[endgroup]
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.2861564Z ^[[0m^[[1mInitializing the backend...^[[0m
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.6794465Z ^[[0m^[[32m
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.6794795Z Successfully configured the backend "s3"! Terraform will automatically
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.6795237Z use this backend unless the backend configuration changes.^[[0m
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.8002894Z ^[[0m^[[1mInitializing modules...^[[0m
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.8023866Z - infrastructure in ../modules/infrastructure
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.8027341Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Deploy Staging	Initialize staging	2026-11-28T01:42:42.8030881Z - Finding hashicorp/aws versions matching "~> 5.60"...
+Deploy Staging	Initialize staging	2026-11-28T01:42:43.1282334Z - Installing hashicorp/aws v5.100.0...
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1528406Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1529420Z Terraform has created a lock file ^[[1m.terraform.lock.hcl^[[0m to record the provider
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1532497Z selections it made above. Include this file in your version control repository
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1532930Z so that Terraform can guarantee to make the same selections by default when
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1533329Z you run "terraform init" in the future.^[[0m
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1533493Z 
+Deploy Staging	Initialize staging	2026-11-28T01:42:46.1533729Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Deploy Staging	Validate staging	﻿2026-11-28T01:42:46.2167594Z ##[group]Run terraform validate
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2167892Z ^[[36;1mterraform validate^[[0m
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2200300Z shell: /usr/bin/bash -e {0}
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2200522Z env:
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2200940Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2201241Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2204485Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2204697Z   AWS_REGION: us-east-1
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2204901Z   TF_IN_AUTOMATION: true
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2205237Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/ffcc9c6b-4ab4-4eda-b06e-68f4e5efabc4
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2205609Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Staging	Validate staging	2026-11-28T01:42:46.2205833Z ##[endgroup]
+Deploy Staging	Validate staging	2026-11-28T01:42:47.7730005Z ^[[32m^[[1mSuccess!^[[0m The configuration is valid.
+Deploy Staging	Validate staging	2026-11-28T01:42:47.7730326Z ^[[0m
+Deploy Staging	Apply staging	﻿2026-11-28T01:42:47.7940577Z ##[group]Run terraform apply -input=false -auto-approve
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7940835Z ^[[36;1mterraform apply -input=false -auto-approve^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7967287Z shell: /usr/bin/bash -e {0}
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7967436Z env:
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7967638Z   AWS_ACCESS_KEY_ID: ***
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7967831Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7969597Z   AWS_SESSION_TOKEN: ***
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7969728Z   AWS_REGION: us-east-1
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7969858Z   TF_IN_AUTOMATION: true
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7970058Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/ffcc9c6b-4ab4-4eda-b06e-68f4e5efabc4
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7970288Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Staging	Apply staging	2026-11-28T01:42:47.7970432Z ##[endgroup]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.0584621Z ^[[0m^[[1mmodule.infrastructure.data.aws_ssm_parameter.app_secret: Reading...^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.0585443Z ^[[0m^[[1mmodule.infrastructure.data.aws_vpc.default: Reading...^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.0586028Z ^[[0m^[[1mmodule.infrastructure.data.aws_ami.amazon_linux: Reading...^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.3251687Z ^[[0m^[[1mmodule.infrastructure.data.aws_ssm_parameter.app_secret: Read complete after 0s [id=/assignment1/staging/db-password]^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.6640003Z ^[[0m^[[1mmodule.infrastructure.data.aws_vpc.default: Read complete after 1s [id=vpc-0ee105fd59ebc723f]^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.8069671Z ^[[0m^[[1mmodule.infrastructure.data.aws_ami.amazon_linux: Read complete after 1s [id=ami-000d209a4fc9822c4]^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9110890Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9111726Z Terraform used the selected providers to generate the following execution
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9112191Z plan. Resource actions are indicated with the following symbols:
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9112720Z   ^[[32m+^[[0m create^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9112841Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9112944Z Terraform will perform the following actions:
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9113131Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9122295Z ^[[1m  # module.infrastructure.aws_cloudwatch_metric_alarm.cpu^[[0m will be created
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9122934Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_cloudwatch_metric_alarm" "cpu" {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9123466Z       ^[[32m+^[[0m^[[0m actions_enabled                       = true
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9123963Z       ^[[32m+^[[0m^[[0m alarm_description                     = "High CPU utilization in staging"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9124965Z       ^[[32m+^[[0m^[[0m alarm_name                            = "staging-web-cpu-alarm"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9125453Z       ^[[32m+^[[0m^[[0m arn                                   = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9125942Z       ^[[32m+^[[0m^[[0m comparison_operator                   = "GreaterThanThreshold"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9126424Z       ^[[32m+^[[0m^[[0m dimensions                            = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9126916Z       ^[[32m+^[[0m^[[0m evaluate_low_sample_count_percentiles = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9127390Z       ^[[32m+^[[0m^[[0m evaluation_periods                    = 2
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9127820Z       ^[[32m+^[[0m^[[0m id                                    = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9128281Z       ^[[32m+^[[0m^[[0m metric_name                           = "CPUUtilization"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9128753Z       ^[[32m+^[[0m^[[0m namespace                             = "AWS/EC2"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9129174Z       ^[[32m+^[[0m^[[0m period                                = 300
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9129597Z       ^[[32m+^[[0m^[[0m statistic                             = "Average"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9130065Z       ^[[32m+^[[0m^[[0m tags_all                              = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9130508Z       ^[[32m+^[[0m^[[0m threshold                             = 80
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9130974Z       ^[[32m+^[[0m^[[0m treat_missing_data                    = "notBreaching"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9131428Z     }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9131545Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9131766Z ^[[1m  # module.infrastructure.aws_instance.web[0]^[[0m will be created
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9132221Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_instance" "web" {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9132621Z       ^[[32m+^[[0m^[[0m ami                                  = "ami-000d209a4fc9822c4"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9133367Z       ^[[32m+^[[0m^[[0m arn                                  = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9133843Z       ^[[32m+^[[0m^[[0m associate_public_ip_address          = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9134344Z       ^[[32m+^[[0m^[[0m availability_zone                    = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9134816Z       ^[[32m+^[[0m^[[0m cpu_core_count                       = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9135296Z       ^[[32m+^[[0m^[[0m cpu_threads_per_core                 = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9135789Z       ^[[32m+^[[0m^[[0m disable_api_stop                     = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9136269Z       ^[[32m+^[[0m^[[0m disable_api_termination              = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9136756Z       ^[[32m+^[[0m^[[0m ebs_optimized                        = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9137240Z       ^[[32m+^[[0m^[[0m enable_primary_ipv6                  = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9137688Z       ^[[32m+^[[0m^[[0m get_password_data                    = false
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9138123Z       ^[[32m+^[[0m^[[0m host_id                              = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9138599Z       ^[[32m+^[[0m^[[0m host_resource_group_arn              = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9139103Z       ^[[32m+^[[0m^[[0m iam_instance_profile                 = "LabInstanceProfile"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9139569Z       ^[[32m+^[[0m^[[0m id                                   = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9140043Z       ^[[32m+^[[0m^[[0m instance_initiated_shutdown_behavior = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9140529Z       ^[[32m+^[[0m^[[0m instance_lifecycle                   = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9141019Z       ^[[32m+^[[0m^[[0m instance_state                       = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9141567Z       ^[[32m+^[[0m^[[0m instance_type                        = "t3.micro"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9142031Z       ^[[32m+^[[0m^[[0m ipv6_address_count                   = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9142474Z       ^[[32m+^[[0m^[[0m ipv6_addresses                       = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9142910Z       ^[[32m+^[[0m^[[0m key_name                             = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9143482Z       ^[[32m+^[[0m^[[0m monitoring                           = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9143915Z       ^[[32m+^[[0m^[[0m outpost_arn                          = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9144345Z       ^[[32m+^[[0m^[[0m password_data                        = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9144804Z       ^[[32m+^[[0m^[[0m placement_group                      = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9145260Z       ^[[32m+^[[0m^[[0m placement_partition_number           = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9145716Z       ^[[32m+^[[0m^[[0m primary_network_interface_id         = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9146177Z       ^[[32m+^[[0m^[[0m private_dns                          = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9146589Z       ^[[32m+^[[0m^[[0m private_ip                           = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9147008Z       ^[[32m+^[[0m^[[0m public_dns                           = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9147454Z       ^[[32m+^[[0m^[[0m public_ip                            = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9147899Z       ^[[32m+^[[0m^[[0m secondary_private_ips                = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9148348Z       ^[[32m+^[[0m^[[0m security_groups                      = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9148756Z       ^[[32m+^[[0m^[[0m source_dest_check                    = true
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9149167Z       ^[[32m+^[[0m^[[0m spot_instance_request_id             = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9149594Z       ^[[32m+^[[0m^[[0m subnet_id                            = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9149965Z       ^[[32m+^[[0m^[[0m tags                                 = {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9150278Z           ^[[32m+^[[0m^[[0m "Environment" = "staging"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9150815Z           ^[[32m+^[[0m^[[0m "Name"        = "staging-web-1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9151168Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9151782Z           ^[[32m+^[[0m^[[0m "Role"        = "web"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9152035Z         }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9152294Z       ^[[32m+^[[0m^[[0m tags_all                             = {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9152612Z           ^[[32m+^[[0m^[[0m "Environment" = "staging"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9152939Z           ^[[32m+^[[0m^[[0m "Name"        = "staging-web-1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9153251Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9153551Z           ^[[32m+^[[0m^[[0m "Role"        = "web"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9153800Z         }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9154093Z       ^[[32m+^[[0m^[[0m tenancy                              = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9154511Z       ^[[32m+^[[0m^[[0m user_data                            = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9154972Z       ^[[32m+^[[0m^[[0m user_data_base64                     = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9155372Z       ^[[32m+^[[0m^[[0m user_data_replace_on_change          = false
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9155771Z       ^[[32m+^[[0m^[[0m vpc_security_group_ids               = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9155994Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9156191Z       ^[[32m+^[[0m^[[0m capacity_reservation_specification (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9156411Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9156552Z       ^[[32m+^[[0m^[[0m cpu_options (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9156737Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9156888Z       ^[[32m+^[[0m^[[0m ebs_block_device (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9157087Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9157251Z       ^[[32m+^[[0m^[[0m enclave_options (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9157455Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9157625Z       ^[[32m+^[[0m^[[0m ephemeral_block_device (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9157852Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9158038Z       ^[[32m+^[[0m^[[0m instance_market_options (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9158255Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9158436Z       ^[[32m+^[[0m^[[0m maintenance_options (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9158652Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9158815Z       ^[[32m+^[[0m^[[0m metadata_options (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9159013Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9159179Z       ^[[32m+^[[0m^[[0m network_interface (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9159522Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9159701Z       ^[[32m+^[[0m^[[0m private_dns_name_options (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9159931Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9160096Z       ^[[32m+^[[0m^[[0m root_block_device (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9160376Z     }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9160480Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9160708Z ^[[1m  # module.infrastructure.aws_security_group.web^[[0m will be created
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9161145Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_security_group" "web" {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9161634Z       ^[[32m+^[[0m^[[0m arn                    = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9162021Z       ^[[32m+^[[0m^[[0m description            = "HTTP access for staging"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9162361Z       ^[[32m+^[[0m^[[0m egress                 = [
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9162622Z           ^[[32m+^[[0m^[[0m {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9162878Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9163201Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9163453Z                 ]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9163701Z               ^[[32m+^[[0m^[[0m from_port        = 0
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9164032Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9164358Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9164718Z               ^[[32m+^[[0m^[[0m protocol         = "-1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9165052Z               ^[[32m+^[[0m^[[0m security_groups  = []
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9165382Z               ^[[32m+^[[0m^[[0m self             = false
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9165705Z               ^[[32m+^[[0m^[[0m to_port          = 0
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9166058Z                 ^[[90m# (1 unchanged attribute hidden)^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9166348Z             },
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9166683Z         ]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9166945Z       ^[[32m+^[[0m^[[0m id                     = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9167281Z       ^[[32m+^[[0m^[[0m ingress                = [
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9167555Z           ^[[32m+^[[0m^[[0m {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9167808Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9168108Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9168342Z                 ]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9168587Z               ^[[32m+^[[0m^[[0m description      = "HTTP"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9168901Z               ^[[32m+^[[0m^[[0m from_port        = 80
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9169214Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9169516Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9169836Z               ^[[32m+^[[0m^[[0m protocol         = "tcp"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9170145Z               ^[[32m+^[[0m^[[0m security_groups  = []
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9170452Z               ^[[32m+^[[0m^[[0m self             = false
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9170766Z               ^[[32m+^[[0m^[[0m to_port          = 80
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9171003Z             },
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9171171Z         ]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9171537Z       ^[[32m+^[[0m^[[0m name                   = "staging-web-sg"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9171921Z       ^[[32m+^[[0m^[[0m name_prefix            = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9172312Z       ^[[32m+^[[0m^[[0m owner_id               = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9172677Z       ^[[32m+^[[0m^[[0m revoke_rules_on_delete = false
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9173003Z       ^[[32m+^[[0m^[[0m tags                   = {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9173318Z           ^[[32m+^[[0m^[[0m "Environment" = "staging"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9173661Z           ^[[32m+^[[0m^[[0m "Name"        = "staging-web-sg"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9174008Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9174274Z         }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9174507Z       ^[[32m+^[[0m^[[0m tags_all               = {
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9174826Z           ^[[32m+^[[0m^[[0m "Environment" = "staging"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9175162Z           ^[[32m+^[[0m^[[0m "Name"        = "staging-web-sg"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9175498Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9175766Z         }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9176156Z       ^[[32m+^[[0m^[[0m vpc_id                 = "vpc-0ee105fd59ebc723f"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9176449Z     }
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9176553Z 
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9176707Z ^[[1mPlan:^[[0m 3 to add, 0 to change, 0 to destroy.
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9176985Z ^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9177161Z Changes to Outputs:
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9177442Z   ^[[32m+^[[0m^[[0m app_secret        = (sensitive value)
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9177816Z   ^[[32m+^[[0m^[[0m cpu_alarm_name    = "staging-web-cpu-alarm"
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9178153Z   ^[[32m+^[[0m^[[0m instance_ids      = [
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9178446Z       ^[[32m+^[[0m^[[0m (known after apply),
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9178686Z     ]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9178919Z   ^[[32m+^[[0m^[[0m public_ips        = [
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9179209Z       ^[[32m+^[[0m^[[0m (known after apply),
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9179451Z     ]
+Deploy Staging	Apply staging	2026-11-28T01:42:50.9179705Z   ^[[32m+^[[0m^[[0m security_group_id = (known after apply)
+Deploy Staging	Apply staging	2026-11-28T01:42:51.2622290Z ^[[0m^[[1mmodule.infrastructure.aws_security_group.web: Creating...^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:54.2595927Z ^[[0m^[[1mmodule.infrastructure.aws_security_group.web: Creation complete after 3s [id=sg-029fe3acd7db29fa5]^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:42:54.2643378Z ^[[0m^[[1mmodule.infrastructure.aws_instance.web[0]: Creating...^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:43:04.2647662Z ^[[0m^[[1mmodule.infrastructure.aws_instance.web[0]: Still creating... [10s elapsed]^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:43:07.4812755Z ^[[0m^[[1mmodule.infrastructure.aws_instance.web[0]: Creation complete after 13s [id=i-0dfad8b7acf72c9df]^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:43:07.4834992Z ^[[0m^[[1mmodule.infrastructure.aws_cloudwatch_metric_alarm.cpu: Creating...^[[0m^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:43:07.8917648Z ^[[0m^[[1mmodule.infrastructure.aws_cloudwatch_metric_alarm.cpu: Creation complete after 1s [id=staging-web-cpu-alarm]^[[0m
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3152068Z ^[[0m^[[1m^[[32m
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3152359Z Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3152670Z ^[[0m^[[0m^[[1m^[[32m
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3152848Z Outputs:
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3152954Z 
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3153076Z ^[[0mapp_secret = <sensitive>
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3153331Z cpu_alarm_name = "staging-web-cpu-alarm"
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3153571Z instance_ids = [
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3153766Z   "i-0dfad8b7acf72c9df",
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3153962Z ]
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3154126Z public_ips = [
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3154308Z   "54.175.164.65",
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3154481Z ]
+Deploy Staging	Apply staging	2026-11-28T01:43:08.3154661Z security_group_id = "sg-029fe3acd7db29fa5"
+Deploy Staging	Post Configure AWS	﻿2026-11-28T01:43:08.3451012Z Post job cleanup.
+Deploy Staging	Post Checkout	﻿2026-11-28T01:43:08.4154431Z Post job cleanup.
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4725634Z [command]/usr/bin/git version
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4757084Z git version 2.56.1
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4780084Z Temporarily overriding HOME='/home/runner/work/_temp/c3c10fd0-1966-4aed-b884-1fbbbd5bf9a1' before making global git config changes
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4780844Z Adding repository directory to the temporary git global config as a safe directory
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4783032Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4813007Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.4841154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.5076358Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.5107762Z http.https://github.com/.extraheader
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.5115693Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.5153431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.5396418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Staging	Post Checkout	2026-11-28T01:43:08.5424921Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Staging	Complete job	﻿2026-11-28T01:43:08.5745395Z Cleaning up orphan processes
+Deploy Staging	Complete job	2026-11-28T01:43:08.6026754Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, aws-actions/configure-aws-credentials@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,64 +1,197 @@
-# Assignment 1 — Terraform Infrastructure and CI/CD
+# Assignment 1 — Terraform Infrastructure and CI/CD Deployment
 
-## 1. Terraform Module and Environments
+## 1. Introduction
 
-The infrastructure is organized into a reusable Terraform module located at terraform/modules/infrastructure.
+The purpose of this assignment was to build reusable cloud infrastructure with Terraform and automate its deployment through GitHub Actions. The implementation uses separate configurations for development, staging, and production. AWS services are used to host the infrastructure, store application configuration, and monitor resource performance.
 
-Three independent environment configurations are provided:
-- Development: terraform/dev
-- Staging: terraform/staging
-- Production: terraform/prod
+The project was implemented in the `acs730-coursework` repository and deployed in the AWS Academy environment in the `us-east-1` region.
 
-Each environment calls the same module with environment-specific variables. Each uses a separate S3 backend state key.
+## 2. Reusable Terraform Module
 
-The module provisions an EC2 instance, an HTTP security group, and a CloudWatch CPU utilization alarm.
+To avoid maintaining three copies of the same infrastructure configuration, I created a reusable Terraform module in:
 
-## 2. GitHub Actions Deployment
+`assignment1/terraform/modules/infrastructure/`
 
-The workflow is .github/workflows/assignment1-deploy.yml.
+The module defines the infrastructure shared by the three environments. It includes:
 
-Staging is configured to deploy automatically after a push to the main branch. Production runs after staging succeeds and uses the GitHub prod environment. A required reviewer must be configured in GitHub for production approval to be enforced.
+- An Amazon EC2 instance using an Amazon Linux 2023 AMI.
+- A security group that permits HTTP traffic on port 80.
+- A CloudWatch alarm that monitors EC2 CPU utilization.
+- An AWS Systems Manager Parameter Store data source to retrieve an application parameter.
 
-## 3. AWS Credentials
+The module accepts input variables such as the environment name, EC2 instance type, instance count, and SSM parameter name. Outputs provide information about the created instances, security group, alarm, and sensitive application parameter.
 
-The AWS Academy session credentials are stored as GitHub Environment secrets in staging and prod:
-- AWS_ACCESS_KEY_ID
-- AWS_SECRET_ACCESS_KEY
-- AWS_SESSION_TOKEN
+This structure makes it possible to reuse the same infrastructure definition while changing environment-specific settings.
 
-Repository-level copies are removed. Academy session credentials expire when the lab session ends.
+## 3. Environment Configuration and Terraform State
 
-Refresh command:
-./scripts/refresh-gha-creds.sh baharehsheikhi/acs730-coursework staging prod
+I created three environment directories:
 
-## 4. Systems Manager Parameter Store
+- `assignment1/terraform/dev/`
+- `assignment1/terraform/staging/`
+- `assignment1/terraform/prod/`
 
-The application placeholder database password is stored as a SecureString parameter for each environment:
-- /assignment1/dev/db-password
-- /assignment1/staging/db-password
-- /assignment1/prod/db-password
+Each directory calls the reusable infrastructure module and provides its own configuration values.
 
-Terraform reads the parameter using the aws_ssm_parameter data source. The value is not hardcoded in Terraform configuration. Terraform state can contain the decrypted value, so access to the state bucket must be restricted.
+Terraform state is stored remotely in the S3 bucket `acs730-tfstate-770670908864`. Each environment uses a different state key:
 
-## 5. CloudWatch Monitoring
+| Environment | Backend state key |
+|---|---|
+| Development | `assignment1/dev/terraform.tfstate` |
+| Staging | `assignment1/staging/terraform.tfstate` |
+| Production | `assignment1/prod/terraform.tfstate` |
 
-The Terraform module defines a CloudWatch alarm for EC2 CPU utilization. It monitors AWS/EC2 CPUUtilization with a 5-minute period, two evaluation periods, and an 80% threshold.
+Separate state keys prevent the environments from sharing the same Terraform state. This makes infrastructure management more organized and reduces the risk of accidentally modifying another environment's resources.
 
-## 6. OIDC Trust Policy for a Real AWS Account
+## 4. GitHub Actions Deployment Workflow
 
-For a real AWS account, GitHub Actions should use OpenID Connect rather than long-lived access keys. The following is an example trust policy. Replace REAL_AWS_ACCOUNT_ID with the account ID where the OIDC provider and IAM role are configured.
+I created the workflow:
 
-The aud condition restricts the token audience to AWS STS. The sub condition restricts role assumption to this repository's prod environment. This prevents tokens from unrelated repositories, branches, or environments from assuming the role.
+`.github/workflows/assignment1-deploy.yml`
 
-This OIDC setup is documented but not deployed because AWS Academy restricts the IAM permissions required to configure the OIDC identity provider and role trust relationship.
+The workflow automates the Terraform deployment process. Its main steps include checking out the repository, configuring AWS credentials, checking Terraform formatting, initializing the backend, validating the configuration, and applying the infrastructure.
 
-## 7. Recommendation: GitHub Actions versus AWS-Native Pipelines
+The workflow was triggered by a push to the `main` branch.
 
-I recommend GitHub Actions for a team that already manages its source code and reviews in GitHub.
+Both deployments completed successfully:
 
-1. Developer workflow: source control, pull requests, reviews, and deployment automation are integrated in one platform.
-2. Governance: GitHub Environments support deployment approvals and environment-scoped secrets.
-3. Operations: GitHub-hosted runners reduce the need to maintain build servers, although workflow permissions and credentials still need management.
-4. AWS integration: AWS-native pipelines can provide closer integration with AWS services and private AWS networking. They may be preferable for organizations whose deployment processes are entirely AWS-based.
+- Staging deployment: successful.
+- Production deployment: successful.
 
-For this project, GitHub Actions is a practical choice because the repository and collaboration workflow are already hosted on GitHub.
+The GitHub Actions run ID was `46094473307`.
+
+### Production approval limitation
+
+The assignment required production deployment to wait for manual approval. I created the `prod` GitHub Environment and attempted to configure a required reviewer. Although GitHub created a required-reviewer protection rule, it did not retain the selected reviewer in the rule.
+
+As a result, production deployment proceeded automatically after staging. Therefore, the deployment was successful, but the manual approval requirement was not fully completed.
+
+I have documented this limitation rather than reporting an approval process that did not occur.
+
+## 5. GitHub Environment Secrets
+
+AWS credentials were configured as environment-level secrets for the staging and production environments.
+
+The three secrets are:
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_SESSION_TOKEN`
+
+I removed the corresponding repository-level secrets so that credentials are associated with the environments that use them.
+
+The secret-scope verification showed that the repository-level secret list was empty and that both staging and production contained the three required credentials.
+
+AWS Academy credentials are temporary. They must be refreshed when the session expires. The repository includes a script for updating the credentials:
+
+`./scripts/refresh-gha-creds.sh baharehsheikhi/acs730-coursework staging prod`
+
+## 6. AWS Systems Manager Parameter Store
+
+I used AWS Systems Manager Parameter Store to store placeholder database passwords separately for each environment.
+
+The parameters were created as `SecureString` values:
+
+- `/assignment1/dev/db-password`
+- `/assignment1/staging/db-password`
+- `/assignment1/prod/db-password`
+
+Terraform retrieves these values through the `aws_ssm_parameter` data source instead of defining the passwords directly in the Terraform configuration.
+
+This separates application configuration from infrastructure code. However, because Terraform state can contain decrypted sensitive values, access to the state bucket must be restricted.
+
+## 7. CloudWatch Monitoring
+
+The reusable Terraform module creates a CloudWatch alarm for EC2 CPU utilization.
+
+The alarm uses the following configuration:
+
+| Setting | Value |
+|---|---|
+| Namespace | `AWS/EC2` |
+| Metric | `CPUUtilization` |
+| Statistic | Average |
+| Period | 300 seconds |
+| Evaluation periods | 2 |
+| Threshold | 80% |
+| Comparison | GreaterThanThreshold |
+
+Two alarms were deployed:
+
+- `staging-web-cpu-alarm`
+- `prod-web-cpu-alarm`
+
+I verified both alarms using the AWS CLI. Both were in the `OK` state when checked. This indicates that neither alarm was reporting CPU utilization above its configured threshold at that time.
+
+## 8. OpenID Connect Trust Policy Example
+
+For a production AWS environment, OpenID Connect (OIDC) can be used to allow GitHub Actions to obtain temporary AWS credentials without storing long-lived access keys in GitHub secrets.
+
+The following is an example IAM trust policy for AWS account `770670908864` and this repository's production environment.
+
+This policy is provided as a configuration example. It was not deployed in AWS Academy.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::770670908864:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "repo:baharehsheikhi/acs730-coursework:environment:prod"
+        }
+      }
+    }
+  ]
+}
+```
+
+The policy contains two important conditions:
+
+- The `aud` condition restricts the token audience to AWS Security Token Service.
+- The `sub` condition restricts role assumption to the specified repository and its `prod` environment.
+
+This limits access so that an unrelated repository or environment cannot use the same role.
+
+I documented this configuration but did not deploy it because the AWS Academy environment restricts the IAM permissions required to configure the OIDC identity provider and role trust relationship.
+
+## 9. Recommendation: GitHub Actions or AWS-Native CI/CD?
+
+For an organization that already uses GitHub for source control and collaboration, I recommend GitHub Actions.
+
+There are several reasons for this recommendation.
+
+First, GitHub Actions integrates directly with the repository. Developers can manage code changes, pull requests, reviews, and deployment workflows in one place.
+
+Second, GitHub Environments support environment-specific secrets and deployment protection rules. These features help separate development and production deployment processes.
+
+Third, GitHub-hosted runners reduce the need for an organization to maintain its own build servers. The organization still needs to manage workflow permissions, credentials, and security settings.
+
+AWS-native services such as CodePipeline and CodeBuild may be more suitable when an organization wants closer integration with AWS services, private AWS networking, or a deployment process managed entirely within AWS.
+
+For this project, GitHub Actions was a practical choice because the source code and development workflow were already maintained in GitHub.
+
+## 10. Deployment Results and Conclusion
+
+The reusable Terraform module was used to deploy the staging and production environments. Both GitHub Actions deployment jobs completed successfully.
+
+The EC2 instances were verified as running:
+
+| Environment | EC2 instance ID |
+|---|---|
+| Staging | `i-0dfad8b7acf72c9df` |
+| Production | `i-081452f94e2623cc3` |
+
+The SSM parameters were verified as `SecureString`, and both CloudWatch alarms were verified in the `OK` state.
+
+The evidence directory contains the available deployment logs, backend state key information, environment and secret-scope information, SSM parameter information, and CloudWatch alarm details.
+
+The production manual approval requirement remains incomplete, as explained in Section 4.
+
+Overall, this assignment provided practical experience with reusable Terraform modules, remote state management, environment-specific configuration, GitHub Actions automation, AWS Parameter Store, and CloudWatch monitoring.

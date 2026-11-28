@@ -1,0 +1,426 @@
+Deploy Production	Set up job	﻿2026-11-28T01:43:14.2075748Z Current runner version: '2.338.2'
+Deploy Production	Set up job	2026-11-28T01:43:14.2097341Z ##[group]Runner Image Provisioner
+Deploy Production	Set up job	2026-11-28T01:43:14.2098203Z Hosted Compute Agent
+Deploy Production	Set up job	2026-11-28T01:43:14.2098735Z Version: 20261111.635
+Deploy Production	Set up job	2026-11-28T01:43:14.2099295Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Deploy Production	Set up job	2026-11-28T01:43:14.2100059Z Build Date: 2026-11-11T01:49:01Z
+Deploy Production	Set up job	2026-11-28T01:43:14.2100679Z Worker ID: {7ff9f6fb-9284-4807-9d40-7dd207c173a9}
+Deploy Production	Set up job	2026-11-28T01:43:14.2101711Z Region: westus3
+Deploy Production	Set up job	2026-11-28T01:43:14.2102267Z Cloud: Azure
+Deploy Production	Set up job	2026-11-28T01:43:14.2102739Z ##[endgroup]
+Deploy Production	Set up job	2026-11-28T01:43:14.2104359Z ##[group]Operating System
+Deploy Production	Set up job	2026-11-28T01:43:14.2104983Z Ubuntu
+Deploy Production	Set up job	2026-11-28T01:43:14.2105545Z 26.04.1
+Deploy Production	Set up job	2026-11-28T01:43:14.2106014Z LTS
+Deploy Production	Set up job	2026-11-28T01:43:14.2106548Z ##[endgroup]
+Deploy Production	Set up job	2026-11-28T01:43:14.2107082Z ##[group]Runner Image
+Deploy Production	Set up job	2026-11-28T01:43:14.2107629Z Image: ubuntu-26.04
+Deploy Production	Set up job	2026-11-28T01:43:14.2108225Z Version: 20261122.9.1
+Deploy Production	Set up job	2026-11-28T01:43:14.2109120Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Deploy Production	Set up job	2026-11-28T01:43:14.2110610Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Deploy Production	Set up job	2026-11-28T01:43:14.2111415Z ##[endgroup]
+Deploy Production	Set up job	2026-11-28T01:43:14.2112458Z ##[group]GITHUB_TOKEN Permissions
+Deploy Production	Set up job	2026-11-28T01:43:14.2114641Z Contents: read
+Deploy Production	Set up job	2026-11-28T01:43:14.2115264Z Metadata: read
+Deploy Production	Set up job	2026-11-28T01:43:14.2115755Z ##[endgroup]
+Deploy Production	Set up job	2026-11-28T01:43:14.2117607Z Secret source: Actions
+Deploy Production	Set up job	2026-11-28T01:43:14.2118415Z Cache mode: write
+Deploy Production	Set up job	2026-11-28T01:43:14.2119144Z Prepare workflow directory
+Deploy Production	Set up job	2026-11-28T01:43:14.2532263Z Prepare all required actions
+Deploy Production	Set up job	2026-11-28T01:43:14.2571363Z Getting action download info
+Deploy Production	Set up job	2026-11-28T01:43:14.5515607Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Deploy Production	Set up job	2026-11-28T01:43:14.6405928Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+Deploy Production	Set up job	2026-11-28T01:43:15.2057315Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+Deploy Production	Set up job	2026-11-28T01:43:15.8636664Z Complete job name: Deploy Production
+Deploy Production	Checkout	﻿2026-11-28T01:43:15.9470247Z ##[group]Run actions/checkout@v4
+Deploy Production	Checkout	2026-11-28T01:43:15.9471993Z with:
+Deploy Production	Checkout	2026-11-28T01:43:15.9472784Z   repository: baharehsheikhi/acs730-coursework
+Deploy Production	Checkout	2026-11-28T01:43:15.9480940Z   token: ***
+Deploy Production	Checkout	2026-11-28T01:43:15.9481667Z   ssh-strict: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9482398Z   ssh-user: git
+Deploy Production	Checkout	2026-11-28T01:43:15.9483150Z   persist-credentials: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9484036Z   clean: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9484789Z   sparse-checkout-cone-mode: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9485659Z   fetch-depth: 1
+Deploy Production	Checkout	2026-11-28T01:43:15.9486374Z   fetch-tags: false
+Deploy Production	Checkout	2026-11-28T01:43:15.9487116Z   show-progress: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9487864Z   lfs: false
+Deploy Production	Checkout	2026-11-28T01:43:15.9488565Z   submodules: false
+Deploy Production	Checkout	2026-11-28T01:43:15.9489314Z   set-safe-directory: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9490171Z   allow-unsafe-pr-checkout: false
+Deploy Production	Checkout	2026-11-28T01:43:15.9491399Z env:
+Deploy Production	Checkout	2026-11-28T01:43:15.9492158Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Checkout	2026-11-28T01:43:15.9493226Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Checkout	2026-11-28T01:43:15.9503623Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Checkout	2026-11-28T01:43:15.9504541Z   AWS_REGION: us-east-1
+Deploy Production	Checkout	2026-11-28T01:43:15.9505333Z   TF_IN_AUTOMATION: true
+Deploy Production	Checkout	2026-11-28T01:43:15.9506107Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:16.2446240Z Syncing repository: baharehsheikhi/acs730-coursework
+Deploy Production	Checkout	2026-11-28T01:43:16.2449868Z ##[group]Getting Git version info
+Deploy Production	Checkout	2026-11-28T01:43:16.2451810Z Working directory is '/home/runner/work/acs730-coursework/acs730-coursework'
+Deploy Production	Checkout	2026-11-28T01:43:16.2454180Z [command]/usr/bin/git version
+Deploy Production	Checkout	2026-11-28T01:43:16.2457967Z git version 2.56.1
+Deploy Production	Checkout	2026-11-28T01:43:16.2482303Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:16.2488867Z Temporarily overriding HOME='/home/runner/work/_temp/94cbce43-2d8e-40ce-b9d2-5a3474dc7141' before making global git config changes
+Deploy Production	Checkout	2026-11-28T01:43:16.2491297Z Adding repository directory to the temporary git global config as a safe directory
+Deploy Production	Checkout	2026-11-28T01:43:16.2493560Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+Deploy Production	Checkout	2026-11-28T01:43:16.2577187Z Deleting the contents of '/home/runner/work/acs730-coursework/acs730-coursework'
+Deploy Production	Checkout	2026-11-28T01:43:16.2580352Z ##[group]Initializing the repository
+Deploy Production	Checkout	2026-11-28T01:43:16.2588266Z [command]/usr/bin/git init /home/runner/work/acs730-coursework/acs730-coursework
+Deploy Production	Checkout	2026-11-28T01:43:16.2674393Z hint: Using 'master' as the name for the initial branch. This default branch name
+Deploy Production	Checkout	2026-11-28T01:43:16.2677691Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Deploy Production	Checkout	2026-11-28T01:43:16.2680722Z hint: to use in all of your new repositories, which will suppress this warning,
+Deploy Production	Checkout	2026-11-28T01:43:16.2683159Z hint: call:
+Deploy Production	Checkout	2026-11-28T01:43:16.2684823Z hint:
+Deploy Production	Checkout	2026-11-28T01:43:16.2686658Z hint: 	git config --global init.defaultBranch <name>
+Deploy Production	Checkout	2026-11-28T01:43:16.2688743Z hint:
+Deploy Production	Checkout	2026-11-28T01:43:16.2690652Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Deploy Production	Checkout	2026-11-28T01:43:16.2693476Z hint: 'development'. The just-created branch can be renamed via this command:
+Deploy Production	Checkout	2026-11-28T01:43:16.2695604Z hint:
+Deploy Production	Checkout	2026-11-28T01:43:16.2696597Z hint: 	git branch -m <name>
+Deploy Production	Checkout	2026-11-28T01:43:16.2697735Z hint:
+Deploy Production	Checkout	2026-11-28T01:43:16.2699269Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Deploy Production	Checkout	2026-11-28T01:43:16.2740034Z Initialized empty Git repository in /home/runner/work/acs730-coursework/acs730-coursework/.git/
+Deploy Production	Checkout	2026-11-28T01:43:16.2768261Z [command]/usr/bin/git remote add origin https://github.com/baharehsheikhi/acs730-coursework
+Deploy Production	Checkout	2026-11-28T01:43:16.2798306Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:16.2800479Z ##[group]Disabling automatic garbage collection
+Deploy Production	Checkout	2026-11-28T01:43:16.2806225Z [command]/usr/bin/git config --local gc.auto 0
+Deploy Production	Checkout	2026-11-28T01:43:16.2862001Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:16.2875883Z ##[group]Setting up auth
+Deploy Production	Checkout	2026-11-28T01:43:16.2879264Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Production	Checkout	2026-11-28T01:43:16.2905798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Production	Checkout	2026-11-28T01:43:16.3393180Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Production	Checkout	2026-11-28T01:43:16.3423393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Production	Checkout	2026-11-28T01:43:16.3661298Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Production	Checkout	2026-11-28T01:43:16.3693530Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Production	Checkout	2026-11-28T01:43:16.3923418Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Deploy Production	Checkout	2026-11-28T01:43:16.3957904Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:16.3959275Z ##[group]Fetching the repository
+Deploy Production	Checkout	2026-11-28T01:43:16.3966450Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9f46f08cda5ed7195eb4fb5fc097f00b0bfd6048:refs/remotes/origin/main
+Deploy Production	Checkout	2026-11-28T01:43:17.3001381Z From https://github.com/baharehsheikhi/acs730-coursework
+Deploy Production	Checkout	2026-11-28T01:43:17.3002588Z  * [new ref]         9f46f08cda5ed7195eb4fb5fc097f00b0bfd6048 -> origin/main
+Deploy Production	Checkout	2026-11-28T01:43:17.3005670Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:17.3006222Z ##[group]Determining the checkout info
+Deploy Production	Checkout	2026-11-28T01:43:17.3007747Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:17.3013498Z [command]/usr/bin/git sparse-checkout disable
+Deploy Production	Checkout	2026-11-28T01:43:17.3061204Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Deploy Production	Checkout	2026-11-28T01:43:17.3089533Z ##[group]Checking out the ref
+Deploy Production	Checkout	2026-11-28T01:43:17.3092023Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Deploy Production	Checkout	2026-11-28T01:43:17.4446894Z Switched to a new branch 'main'
+Deploy Production	Checkout	2026-11-28T01:43:17.4450839Z branch 'main' set up to track 'origin/main'.
+Deploy Production	Checkout	2026-11-28T01:43:17.4459354Z ##[endgroup]
+Deploy Production	Checkout	2026-11-28T01:43:17.4524999Z [command]/usr/bin/git log -1 --format=%H
+Deploy Production	Checkout	2026-11-28T01:43:17.4546536Z 9f46f08cda5ed7195eb4fb5fc097f00b0bfd6048
+Deploy Production	Set up Terraform	﻿2026-11-28T01:43:17.4818466Z ##[group]Run hashicorp/setup-terraform@v3
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4818786Z with:
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4818974Z   terraform_version: 1.10.3
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4819216Z   cli_config_credentials_hostname: app.terraform.io
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4819484Z   terraform_wrapper: true
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4819676Z env:
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4819976Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4820263Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4822923Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4823153Z   AWS_REGION: us-east-1
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4823359Z   TF_IN_AUTOMATION: true
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.4823554Z ##[endgroup]
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.6124817Z (node:2193) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.6125860Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deploy Production	Set up Terraform	2026-11-28T01:43:17.9284325Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/2ab8415f-e2fe-4630-b05c-99af3bc8e5b1
+Deploy Production	Configure AWS	﻿2026-11-28T01:43:18.4531025Z ##[group]Run aws-actions/configure-aws-credentials@v4
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4531356Z with:
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4531646Z   aws-access-key-id: ***
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4531947Z   aws-secret-access-key: ***
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4534866Z   aws-session-token: ***
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4535077Z   aws-region: us-east-1
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4535287Z   audience: sts.amazonaws.com
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4535516Z   output-env-credentials: true
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4535731Z env:
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4535921Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4536191Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4538895Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4539093Z   AWS_REGION: us-east-1
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4539288Z   TF_IN_AUTOMATION: true
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4539619Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/df509da2-a3de-49c7-b4ed-e436bc957f21
+Deploy Production	Configure AWS	2026-11-28T01:43:18.4539938Z ##[endgroup]
+Deploy Production	Configure AWS	2026-11-28T01:43:18.8014355Z Proceeding with IAM user credentials
+Deploy Production	Terraform format check	﻿2026-11-28T01:43:18.8122291Z ##[group]Run terraform fmt -check -recursive assignment1/terraform
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8122773Z ^[[36;1mterraform fmt -check -recursive assignment1/terraform^[[0m
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8154970Z shell: /usr/bin/bash -e {0}
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8155220Z env:
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8155527Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8155842Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8158569Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8158788Z   AWS_REGION: us-east-1
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8159006Z   TF_IN_AUTOMATION: true
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8159317Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/df509da2-a3de-49c7-b4ed-e436bc957f21
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8159655Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Production	Terraform format check	2026-11-28T01:43:18.8159873Z ##[endgroup]
+Deploy Production	Initialize production	﻿2026-11-28T01:43:19.3304798Z ##[group]Run terraform init -input=false
+Deploy Production	Initialize production	2026-11-28T01:43:19.3305329Z ^[[36;1mterraform init -input=false^[[0m
+Deploy Production	Initialize production	2026-11-28T01:43:19.3343169Z shell: /usr/bin/bash -e {0}
+Deploy Production	Initialize production	2026-11-28T01:43:19.3343467Z env:
+Deploy Production	Initialize production	2026-11-28T01:43:19.3344199Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Initialize production	2026-11-28T01:43:19.3344506Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Initialize production	2026-11-28T01:43:19.3347188Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Initialize production	2026-11-28T01:43:19.3347401Z   AWS_REGION: us-east-1
+Deploy Production	Initialize production	2026-11-28T01:43:19.3347605Z   TF_IN_AUTOMATION: true
+Deploy Production	Initialize production	2026-11-28T01:43:19.3347917Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/df509da2-a3de-49c7-b4ed-e436bc957f21
+Deploy Production	Initialize production	2026-11-28T01:43:19.3348251Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Production	Initialize production	2026-11-28T01:43:19.3348465Z ##[endgroup]
+Deploy Production	Initialize production	2026-11-28T01:43:19.4215823Z ^[[0m^[[1mInitializing the backend...^[[0m
+Deploy Production	Initialize production	2026-11-28T01:43:19.9802703Z ^[[0m^[[32m
+Deploy Production	Initialize production	2026-11-28T01:43:19.9803232Z Successfully configured the backend "s3"! Terraform will automatically
+Deploy Production	Initialize production	2026-11-28T01:43:19.9803809Z use this backend unless the backend configuration changes.^[[0m
+Deploy Production	Initialize production	2026-11-28T01:43:20.1201730Z ^[[0m^[[1mInitializing modules...^[[0m
+Deploy Production	Initialize production	2026-11-28T01:43:20.1212248Z - infrastructure in ../modules/infrastructure
+Deploy Production	Initialize production	2026-11-28T01:43:20.1217703Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Deploy Production	Initialize production	2026-11-28T01:43:20.1218397Z - Finding hashicorp/aws versions matching "~> 5.60"...
+Deploy Production	Initialize production	2026-11-28T01:43:20.3138974Z - Installing hashicorp/aws v5.100.0...
+Deploy Production	Initialize production	2026-11-28T01:43:23.4992983Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Deploy Production	Initialize production	2026-11-28T01:43:23.4994207Z Terraform has created a lock file ^[[1m.terraform.lock.hcl^[[0m to record the provider
+Deploy Production	Initialize production	2026-11-28T01:43:23.4994654Z selections it made above. Include this file in your version control repository
+Deploy Production	Initialize production	2026-11-28T01:43:23.4995343Z so that Terraform can guarantee to make the same selections by default when
+Deploy Production	Initialize production	2026-11-28T01:43:23.4995858Z you run "terraform init" in the future.^[[0m
+Deploy Production	Initialize production	2026-11-28T01:43:23.4996086Z 
+Deploy Production	Initialize production	2026-11-28T01:43:23.4996390Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Deploy Production	Validate production	﻿2026-11-28T01:43:23.5129423Z ##[group]Run terraform validate
+Deploy Production	Validate production	2026-11-28T01:43:23.5129709Z ^[[36;1mterraform validate^[[0m
+Deploy Production	Validate production	2026-11-28T01:43:23.5159497Z shell: /usr/bin/bash -e {0}
+Deploy Production	Validate production	2026-11-28T01:43:23.5159713Z env:
+Deploy Production	Validate production	2026-11-28T01:43:23.5159983Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Validate production	2026-11-28T01:43:23.5160268Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Validate production	2026-11-28T01:43:23.5162968Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Validate production	2026-11-28T01:43:23.5163179Z   AWS_REGION: us-east-1
+Deploy Production	Validate production	2026-11-28T01:43:23.5163378Z   TF_IN_AUTOMATION: true
+Deploy Production	Validate production	2026-11-28T01:43:23.5163683Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/df509da2-a3de-49c7-b4ed-e436bc957f21
+Deploy Production	Validate production	2026-11-28T01:43:23.5164175Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Production	Validate production	2026-11-28T01:43:23.5164381Z ##[endgroup]
+Deploy Production	Validate production	2026-11-28T01:43:25.3177049Z ^[[32m^[[1mSuccess!^[[0m The configuration is valid.
+Deploy Production	Validate production	2026-11-28T01:43:25.3194718Z ^[[0m
+Deploy Production	Apply production	﻿2026-11-28T01:43:25.3637925Z ##[group]Run terraform apply -input=false -auto-approve
+Deploy Production	Apply production	2026-11-28T01:43:25.3638494Z ^[[36;1mterraform apply -input=false -auto-approve^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:25.3679409Z shell: /usr/bin/bash -e {0}
+Deploy Production	Apply production	2026-11-28T01:43:25.3679735Z env:
+Deploy Production	Apply production	2026-11-28T01:43:25.3680178Z   AWS_ACCESS_KEY_ID: ***
+Deploy Production	Apply production	2026-11-28T01:43:25.3680685Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy Production	Apply production	2026-11-28T01:43:25.3685570Z   AWS_SESSION_TOKEN: ***
+Deploy Production	Apply production	2026-11-28T01:43:25.3685934Z   AWS_REGION: us-east-1
+Deploy Production	Apply production	2026-11-28T01:43:25.3686255Z   TF_IN_AUTOMATION: true
+Deploy Production	Apply production	2026-11-28T01:43:25.3686740Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/df509da2-a3de-49c7-b4ed-e436bc957f21
+Deploy Production	Apply production	2026-11-28T01:43:25.3687293Z   AWS_DEFAULT_REGION: us-east-1
+Deploy Production	Apply production	2026-11-28T01:43:25.3687617Z ##[endgroup]
+Deploy Production	Apply production	2026-11-28T01:43:28.4515572Z ^[[0m^[[1mmodule.infrastructure.data.aws_vpc.default: Reading...^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:28.4516328Z ^[[0m^[[1mmodule.infrastructure.data.aws_ami.amazon_linux: Reading...^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:28.4516998Z ^[[0m^[[1mmodule.infrastructure.data.aws_ssm_parameter.app_secret: Reading...^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:28.7879904Z ^[[0m^[[1mmodule.infrastructure.data.aws_ssm_parameter.app_secret: Read complete after 1s [id=/assignment1/prod/db-password]^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:29.1635461Z ^[[0m^[[1mmodule.infrastructure.data.aws_ami.amazon_linux: Read complete after 1s [id=ami-000d209a4fc9822c4]^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:29.2383453Z ^[[0m^[[1mmodule.infrastructure.data.aws_vpc.default: Read complete after 1s [id=vpc-0ee105fd59ebc723f]^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:29.3679792Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3680971Z Terraform used the selected providers to generate the following execution
+Deploy Production	Apply production	2026-11-28T01:43:29.3682000Z plan. Resource actions are indicated with the following symbols:
+Deploy Production	Apply production	2026-11-28T01:43:29.3682793Z   ^[[32m+^[[0m create^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:29.3683004Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3683158Z Terraform will perform the following actions:
+Deploy Production	Apply production	2026-11-28T01:43:29.3683481Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3684000Z ^[[1m  # module.infrastructure.aws_cloudwatch_metric_alarm.cpu^[[0m will be created
+Deploy Production	Apply production	2026-11-28T01:43:29.3684676Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_cloudwatch_metric_alarm" "cpu" {
+Deploy Production	Apply production	2026-11-28T01:43:29.3685313Z       ^[[32m+^[[0m^[[0m actions_enabled                       = true
+Deploy Production	Apply production	2026-11-28T01:43:29.3686012Z       ^[[32m+^[[0m^[[0m alarm_description                     = "High CPU utilization in prod"
+Deploy Production	Apply production	2026-11-28T01:43:29.3687157Z       ^[[32m+^[[0m^[[0m alarm_name                            = "prod-web-cpu-alarm"
+Deploy Production	Apply production	2026-11-28T01:43:29.3687559Z       ^[[32m+^[[0m^[[0m arn                                   = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3687967Z       ^[[32m+^[[0m^[[0m comparison_operator                   = "GreaterThanThreshold"
+Deploy Production	Apply production	2026-11-28T01:43:29.3688359Z       ^[[32m+^[[0m^[[0m dimensions                            = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3688750Z       ^[[32m+^[[0m^[[0m evaluate_low_sample_count_percentiles = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3689112Z       ^[[32m+^[[0m^[[0m evaluation_periods                    = 2
+Deploy Production	Apply production	2026-11-28T01:43:29.3689438Z       ^[[32m+^[[0m^[[0m id                                    = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3689801Z       ^[[32m+^[[0m^[[0m metric_name                           = "CPUUtilization"
+Deploy Production	Apply production	2026-11-28T01:43:29.3690176Z       ^[[32m+^[[0m^[[0m namespace                             = "AWS/EC2"
+Deploy Production	Apply production	2026-11-28T01:43:29.3690502Z       ^[[32m+^[[0m^[[0m period                                = 300
+Deploy Production	Apply production	2026-11-28T01:43:29.3690833Z       ^[[32m+^[[0m^[[0m statistic                             = "Average"
+Deploy Production	Apply production	2026-11-28T01:43:29.3691172Z       ^[[32m+^[[0m^[[0m tags_all                              = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3691522Z       ^[[32m+^[[0m^[[0m threshold                             = 80
+Deploy Production	Apply production	2026-11-28T01:43:29.3691869Z       ^[[32m+^[[0m^[[0m treat_missing_data                    = "notBreaching"
+Deploy Production	Apply production	2026-11-28T01:43:29.3692144Z     }
+Deploy Production	Apply production	2026-11-28T01:43:29.3692240Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3692447Z ^[[1m  # module.infrastructure.aws_instance.web[0]^[[0m will be created
+Deploy Production	Apply production	2026-11-28T01:43:29.3692813Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_instance" "web" {
+Deploy Production	Apply production	2026-11-28T01:43:29.3693158Z       ^[[32m+^[[0m^[[0m ami                                  = "ami-000d209a4fc9822c4"
+Deploy Production	Apply production	2026-11-28T01:43:29.3693732Z       ^[[32m+^[[0m^[[0m arn                                  = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3694397Z       ^[[32m+^[[0m^[[0m associate_public_ip_address          = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3694802Z       ^[[32m+^[[0m^[[0m availability_zone                    = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3695183Z       ^[[32m+^[[0m^[[0m cpu_core_count                       = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3695554Z       ^[[32m+^[[0m^[[0m cpu_threads_per_core                 = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3695965Z       ^[[32m+^[[0m^[[0m disable_api_stop                     = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3696389Z       ^[[32m+^[[0m^[[0m disable_api_termination              = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3696771Z       ^[[32m+^[[0m^[[0m ebs_optimized                        = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3697134Z       ^[[32m+^[[0m^[[0m enable_primary_ipv6                  = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3697490Z       ^[[32m+^[[0m^[[0m get_password_data                    = false
+Deploy Production	Apply production	2026-11-28T01:43:29.3697834Z       ^[[32m+^[[0m^[[0m host_id                              = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3698192Z       ^[[32m+^[[0m^[[0m host_resource_group_arn              = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3698579Z       ^[[32m+^[[0m^[[0m iam_instance_profile                 = "LabInstanceProfile"
+Deploy Production	Apply production	2026-11-28T01:43:29.3698944Z       ^[[32m+^[[0m^[[0m id                                   = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3699307Z       ^[[32m+^[[0m^[[0m instance_initiated_shutdown_behavior = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3699682Z       ^[[32m+^[[0m^[[0m instance_lifecycle                   = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3700071Z       ^[[32m+^[[0m^[[0m instance_state                       = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3700429Z       ^[[32m+^[[0m^[[0m instance_type                        = "t3.micro"
+Deploy Production	Apply production	2026-11-28T01:43:29.3700792Z       ^[[32m+^[[0m^[[0m ipv6_address_count                   = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3701198Z       ^[[32m+^[[0m^[[0m ipv6_addresses                       = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3701559Z       ^[[32m+^[[0m^[[0m key_name                             = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3702055Z       ^[[32m+^[[0m^[[0m monitoring                           = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3702429Z       ^[[32m+^[[0m^[[0m outpost_arn                          = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3702784Z       ^[[32m+^[[0m^[[0m password_data                        = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3703161Z       ^[[32m+^[[0m^[[0m placement_group                      = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3703556Z       ^[[32m+^[[0m^[[0m placement_partition_number           = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3704137Z       ^[[32m+^[[0m^[[0m primary_network_interface_id         = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3704529Z       ^[[32m+^[[0m^[[0m private_dns                          = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3704897Z       ^[[32m+^[[0m^[[0m private_ip                           = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3705248Z       ^[[32m+^[[0m^[[0m public_dns                           = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3705604Z       ^[[32m+^[[0m^[[0m public_ip                            = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3705971Z       ^[[32m+^[[0m^[[0m secondary_private_ips                = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3706341Z       ^[[32m+^[[0m^[[0m security_groups                      = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3706689Z       ^[[32m+^[[0m^[[0m source_dest_check                    = true
+Deploy Production	Apply production	2026-11-28T01:43:29.3707039Z       ^[[32m+^[[0m^[[0m spot_instance_request_id             = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3707398Z       ^[[32m+^[[0m^[[0m subnet_id                            = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3707734Z       ^[[32m+^[[0m^[[0m tags                                 = {
+Deploy Production	Apply production	2026-11-28T01:43:29.3708029Z           ^[[32m+^[[0m^[[0m "Environment" = "prod"
+Deploy Production	Apply production	2026-11-28T01:43:29.3708519Z           ^[[32m+^[[0m^[[0m "Name"        = "prod-web-1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3708851Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3709124Z           ^[[32m+^[[0m^[[0m "Role"        = "web"
+Deploy Production	Apply production	2026-11-28T01:43:29.3709358Z         }
+Deploy Production	Apply production	2026-11-28T01:43:29.3709594Z       ^[[32m+^[[0m^[[0m tags_all                             = {
+Deploy Production	Apply production	2026-11-28T01:43:29.3709882Z           ^[[32m+^[[0m^[[0m "Environment" = "prod"
+Deploy Production	Apply production	2026-11-28T01:43:29.3710160Z           ^[[32m+^[[0m^[[0m "Name"        = "prod-web-1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3710437Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3710698Z           ^[[32m+^[[0m^[[0m "Role"        = "web"
+Deploy Production	Apply production	2026-11-28T01:43:29.3710907Z         }
+Deploy Production	Apply production	2026-11-28T01:43:29.3711165Z       ^[[32m+^[[0m^[[0m tenancy                              = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3711525Z       ^[[32m+^[[0m^[[0m user_data                            = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3711878Z       ^[[32m+^[[0m^[[0m user_data_base64                     = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3712236Z       ^[[32m+^[[0m^[[0m user_data_replace_on_change          = false
+Deploy Production	Apply production	2026-11-28T01:43:29.3712586Z       ^[[32m+^[[0m^[[0m vpc_security_group_ids               = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3712801Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3712989Z       ^[[32m+^[[0m^[[0m capacity_reservation_specification (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3713191Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3713329Z       ^[[32m+^[[0m^[[0m cpu_options (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3713498Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3713635Z       ^[[32m+^[[0m^[[0m ebs_block_device (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3713808Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3714075Z       ^[[32m+^[[0m^[[0m enclave_options (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3714239Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3714403Z       ^[[32m+^[[0m^[[0m ephemeral_block_device (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3714595Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3714747Z       ^[[32m+^[[0m^[[0m instance_market_options (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3714932Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3715078Z       ^[[32m+^[[0m^[[0m maintenance_options (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3715261Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3715393Z       ^[[32m+^[[0m^[[0m metadata_options (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3715563Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3715704Z       ^[[32m+^[[0m^[[0m network_interface (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3715979Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3716141Z       ^[[32m+^[[0m^[[0m private_dns_name_options (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3716330Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3716461Z       ^[[32m+^[[0m^[[0m root_block_device (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3716697Z     }
+Deploy Production	Apply production	2026-11-28T01:43:29.3716786Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3716989Z ^[[1m  # module.infrastructure.aws_security_group.web^[[0m will be created
+Deploy Production	Apply production	2026-11-28T01:43:29.3717336Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_security_group" "web" {
+Deploy Production	Apply production	2026-11-28T01:43:29.3717653Z       ^[[32m+^[[0m^[[0m arn                    = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3717982Z       ^[[32m+^[[0m^[[0m description            = "HTTP access for prod"
+Deploy Production	Apply production	2026-11-28T01:43:29.3718285Z       ^[[32m+^[[0m^[[0m egress                 = [
+Deploy Production	Apply production	2026-11-28T01:43:29.3718538Z           ^[[32m+^[[0m^[[0m {
+Deploy Production	Apply production	2026-11-28T01:43:29.3718770Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+Deploy Production	Apply production	2026-11-28T01:43:29.3719037Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+Deploy Production	Apply production	2026-11-28T01:43:29.3719258Z                 ]
+Deploy Production	Apply production	2026-11-28T01:43:29.3719469Z               ^[[32m+^[[0m^[[0m from_port        = 0
+Deploy Production	Apply production	2026-11-28T01:43:29.3719728Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+Deploy Production	Apply production	2026-11-28T01:43:29.3720005Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+Deploy Production	Apply production	2026-11-28T01:43:29.3720328Z               ^[[32m+^[[0m^[[0m protocol         = "-1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3720600Z               ^[[32m+^[[0m^[[0m security_groups  = []
+Deploy Production	Apply production	2026-11-28T01:43:29.3720879Z               ^[[32m+^[[0m^[[0m self             = false
+Deploy Production	Apply production	2026-11-28T01:43:29.3721141Z               ^[[32m+^[[0m^[[0m to_port          = 0
+Deploy Production	Apply production	2026-11-28T01:43:29.3721431Z                 ^[[90m# (1 unchanged attribute hidden)^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:29.3721677Z             },
+Deploy Production	Apply production	2026-11-28T01:43:29.3721843Z         ]
+Deploy Production	Apply production	2026-11-28T01:43:29.3722188Z       ^[[32m+^[[0m^[[0m id                     = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3722474Z       ^[[32m+^[[0m^[[0m ingress                = [
+Deploy Production	Apply production	2026-11-28T01:43:29.3722723Z           ^[[32m+^[[0m^[[0m {
+Deploy Production	Apply production	2026-11-28T01:43:29.3722948Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+Deploy Production	Apply production	2026-11-28T01:43:29.3723211Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+Deploy Production	Apply production	2026-11-28T01:43:29.3723517Z                 ]
+Deploy Production	Apply production	2026-11-28T01:43:29.3723783Z               ^[[32m+^[[0m^[[0m description      = "HTTP"
+Deploy Production	Apply production	2026-11-28T01:43:29.3724264Z               ^[[32m+^[[0m^[[0m from_port        = 80
+Deploy Production	Apply production	2026-11-28T01:43:29.3724677Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+Deploy Production	Apply production	2026-11-28T01:43:29.3725084Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+Deploy Production	Apply production	2026-11-28T01:43:29.3725478Z               ^[[32m+^[[0m^[[0m protocol         = "tcp"
+Deploy Production	Apply production	2026-11-28T01:43:29.3725876Z               ^[[32m+^[[0m^[[0m security_groups  = []
+Deploy Production	Apply production	2026-11-28T01:43:29.3726259Z               ^[[32m+^[[0m^[[0m self             = false
+Deploy Production	Apply production	2026-11-28T01:43:29.3726669Z               ^[[32m+^[[0m^[[0m to_port          = 80
+Deploy Production	Apply production	2026-11-28T01:43:29.3727009Z             },
+Deploy Production	Apply production	2026-11-28T01:43:29.3727247Z         ]
+Deploy Production	Apply production	2026-11-28T01:43:29.3727602Z       ^[[32m+^[[0m^[[0m name                   = "prod-web-sg"
+Deploy Production	Apply production	2026-11-28T01:43:29.3728116Z       ^[[32m+^[[0m^[[0m name_prefix            = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3728659Z       ^[[32m+^[[0m^[[0m owner_id               = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.3729141Z       ^[[32m+^[[0m^[[0m revoke_rules_on_delete = false
+Deploy Production	Apply production	2026-11-28T01:43:29.3729541Z       ^[[32m+^[[0m^[[0m tags                   = {
+Deploy Production	Apply production	2026-11-28T01:43:29.3729971Z           ^[[32m+^[[0m^[[0m "Environment" = "prod"
+Deploy Production	Apply production	2026-11-28T01:43:29.3730423Z           ^[[32m+^[[0m^[[0m "Name"        = "prod-web-sg"
+Deploy Production	Apply production	2026-11-28T01:43:29.3730889Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3731248Z         }
+Deploy Production	Apply production	2026-11-28T01:43:29.3731560Z       ^[[32m+^[[0m^[[0m tags_all               = {
+Deploy Production	Apply production	2026-11-28T01:43:29.3731981Z           ^[[32m+^[[0m^[[0m "Environment" = "prod"
+Deploy Production	Apply production	2026-11-28T01:43:29.3732434Z           ^[[32m+^[[0m^[[0m "Name"        = "prod-web-sg"
+Deploy Production	Apply production	2026-11-28T01:43:29.3732874Z           ^[[32m+^[[0m^[[0m "Project"     = "assignment1"
+Deploy Production	Apply production	2026-11-28T01:43:29.3733218Z         }
+Deploy Production	Apply production	2026-11-28T01:43:29.3733609Z       ^[[32m+^[[0m^[[0m vpc_id                 = "vpc-0ee105fd59ebc723f"
+Deploy Production	Apply production	2026-11-28T01:43:29.3734338Z     }
+Deploy Production	Apply production	2026-11-28T01:43:29.3734481Z 
+Deploy Production	Apply production	2026-11-28T01:43:29.3734694Z ^[[1mPlan:^[[0m 3 to add, 0 to change, 0 to destroy.
+Deploy Production	Apply production	2026-11-28T01:43:29.3735084Z ^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:29.3735317Z Changes to Outputs:
+Deploy Production	Apply production	2026-11-28T01:43:29.3735706Z   ^[[32m+^[[0m^[[0m app_secret        = (sensitive value)
+Deploy Production	Apply production	2026-11-28T01:43:29.3736206Z   ^[[32m+^[[0m^[[0m cpu_alarm_name    = "prod-web-cpu-alarm"
+Deploy Production	Apply production	2026-11-28T01:43:29.3736657Z   ^[[32m+^[[0m^[[0m instance_ids      = [
+Deploy Production	Apply production	2026-11-28T01:43:29.3737084Z       ^[[32m+^[[0m^[[0m (known after apply),
+Deploy Production	Apply production	2026-11-28T01:43:29.3737431Z     ]
+Deploy Production	Apply production	2026-11-28T01:43:29.3737700Z   ^[[32m+^[[0m^[[0m public_ips        = [
+Deploy Production	Apply production	2026-11-28T01:43:29.3738056Z       ^[[32m+^[[0m^[[0m (known after apply),
+Deploy Production	Apply production	2026-11-28T01:43:29.3738380Z     ]
+Deploy Production	Apply production	2026-11-28T01:43:29.3738715Z   ^[[32m+^[[0m^[[0m security_group_id = (known after apply)
+Deploy Production	Apply production	2026-11-28T01:43:29.8786241Z ^[[0m^[[1mmodule.infrastructure.aws_security_group.web: Creating...^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:33.0263397Z ^[[0m^[[1mmodule.infrastructure.aws_security_group.web: Creation complete after 3s [id=sg-0431d30f4f75b1ffa]^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:33.0324336Z ^[[0m^[[1mmodule.infrastructure.aws_instance.web[0]: Creating...^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:43.0329786Z ^[[0m^[[1mmodule.infrastructure.aws_instance.web[0]: Still creating... [10s elapsed]^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:46.4591571Z ^[[0m^[[1mmodule.infrastructure.aws_instance.web[0]: Creation complete after 13s [id=i-081452f94e2623cc3]^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:46.4616455Z ^[[0m^[[1mmodule.infrastructure.aws_cloudwatch_metric_alarm.cpu: Creating...^[[0m^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:47.0202461Z ^[[0m^[[1mmodule.infrastructure.aws_cloudwatch_metric_alarm.cpu: Creation complete after 1s [id=prod-web-cpu-alarm]^[[0m
+Deploy Production	Apply production	2026-11-28T01:43:47.5246536Z ^[[0m^[[1m^[[32m
+Deploy Production	Apply production	2026-11-28T01:43:47.5247503Z Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Deploy Production	Apply production	2026-11-28T01:43:47.5247962Z ^[[0m^[[0m^[[1m^[[32m
+Deploy Production	Apply production	2026-11-28T01:43:47.5248228Z Outputs:
+Deploy Production	Apply production	2026-11-28T01:43:47.5248359Z 
+Deploy Production	Apply production	2026-11-28T01:43:47.5248539Z ^[[0mapp_secret = <sensitive>
+Deploy Production	Apply production	2026-11-28T01:43:47.5248894Z cpu_alarm_name = "prod-web-cpu-alarm"
+Deploy Production	Apply production	2026-11-28T01:43:47.5249243Z instance_ids = [
+Deploy Production	Apply production	2026-11-28T01:43:47.5249507Z   "i-081452f94e2623cc3",
+Deploy Production	Apply production	2026-11-28T01:43:47.5249781Z ]
+Deploy Production	Apply production	2026-11-28T01:43:47.5250017Z public_ips = [
+Deploy Production	Apply production	2026-11-28T01:43:47.5250256Z   "100.27.201.59",
+Deploy Production	Apply production	2026-11-28T01:43:47.5250495Z ]
+Deploy Production	Apply production	2026-11-28T01:43:47.5250752Z security_group_id = "sg-0431d30f4f75b1ffa"
+Deploy Production	Post Configure AWS	﻿2026-11-28T01:43:47.5517191Z Post job cleanup.
+Deploy Production	Post Checkout	﻿2026-11-28T01:43:47.6425079Z Post job cleanup.
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7140635Z [command]/usr/bin/git version
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7179960Z git version 2.56.1
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7213855Z Temporarily overriding HOME='/home/runner/work/_temp/32af70dd-8dec-44e9-b5fa-11ce99ab4d0b' before making global git config changes
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7214801Z Adding repository directory to the temporary git global config as a safe directory
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7218909Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7257586Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7290767Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7580702Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7625891Z http.https://github.com/.extraheader
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7664784Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Deploy Production	Post Checkout	2026-11-28T01:43:47.7739952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Production	Post Checkout	2026-11-28T01:43:47.8104947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Production	Post Checkout	2026-11-28T01:43:47.8143743Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Production	Complete job	﻿2026-11-28T01:43:47.8531916Z Cleaning up orphan processes
+Deploy Production	Complete job	2026-11-28T01:43:47.8948686Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, aws-actions/configure-aws-credentials@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

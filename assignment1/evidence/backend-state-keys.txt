@@ -1,0 +1,4 @@
+Terraform backend state keys
+assignment1/terraform/dev/backend.tf:    key          = "assignment1/dev/terraform.tfstate"
+assignment1/terraform/staging/backend.tf:    key          = "assignment1/staging/terraform.tfstate"
+assignment1/terraform/prod/backend.tf:    key          = "assignment1/prod/terraform.tfstate"

@@ -1,0 +1,9 @@
+------------------------------------------------------
+|                 DescribeParameters                 |
++-----------------------------------+----------------+
+|               Name                |     Type       |
++-----------------------------------+----------------+
+|  /assignment1/dev/db-password     |  SecureString  |
+|  /assignment1/prod/db-password    |  SecureString  |
+|  /assignment1/staging/db-password |  SecureString  |
++-----------------------------------+----------------+
