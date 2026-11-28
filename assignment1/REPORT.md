@@ -193,5 +193,14 @@ The SSM parameters were verified as `SecureString`, and both CloudWatch alarms w
 The evidence directory contains the available deployment logs, backend state key information, environment and secret-scope information, SSM parameter information, and CloudWatch alarm details.
 
 The production manual approval requirement remains incomplete, as explained in Section 4.
+## 11. Infrastructure Cleanup
+
+After collecting the deployment evidence, I destroyed the staging and production infrastructure using their respective Terraform configurations.
+
+Terraform successfully destroyed three resources in each environment: the EC2 instance, security group, and CloudWatch alarm. I also deleted the three Assignment 1 SSM SecureString parameters.
+
+I verified that no Assignment 1 EC2 instances remained in the relevant states, neither CloudWatch alarm remained, and both staging and production Terraform states were empty. The shared S3 backend bucket was retained.
+
+Cleanup results are documented in `assignment1/evidence/destroy-complete.txt`.
 
 Overall, this assignment provided practical experience with reusable Terraform modules, remote state management, environment-specific configuration, GitHub Actions automation, AWS Parameter Store, and CloudWatch monitoring.

@@ -1,0 +1,32 @@
+Assignment 1 - AWS Cleanup Verification
+Date: 2026-11-27
+Region: us-east-1
+AWS Account: 770670908864
+
+STAGING
+Terraform destroy completed successfully.
+Resources destroyed:
+- EC2 instance: i-0dfad8b7acf72c9df
+- Security group: sg-029fe3acd7db29fa5
+- CloudWatch alarm: staging-web-cpu-alarm
+
+PRODUCTION
+Terraform destroy completed successfully.
+Resources destroyed:
+- EC2 instance: i-081452f94e2623cc3
+- Security group: sg-0431d30f4f75b1ffa
+- CloudWatch alarm: prod-web-cpu-alarm
+
+SSM PARAMETERS
+All three Assignment 1 SecureString parameters deleted:
+- /assignment1/dev/db-password
+- /assignment1/staging/db-password
+- /assignment1/prod/db-password
+
+VERIFICATION
+- No Assignment 1 EC2 instances found in pending, running, stopping, or stopped states.
+- No staging or production CloudWatch alarms found.
+- Staging Terraform state is empty.
+- Production Terraform state is empty.
+
+The Terraform S3 backend bucket was retained.
