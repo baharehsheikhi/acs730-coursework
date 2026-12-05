@@ -1,0 +1,25 @@
+ACS730 Assignment 2 - GitHub Actions Deployment
+
+Workflow: assignment2-deploy
+Branch: main
+Event: workflow_dispatch
+Run ID: 47469563254
+Result: SUCCESS
+
+Completed steps:
+- AWS credentials configured
+- AWS identity verified
+- Terraform initialized and validated
+- Terraform plan completed
+- Terraform apply completed
+- Dynamic inventory checked
+- SSM connectivity verified
+- Ansible playbook completed
+
+Ansible PLAY RECAP:
+i-07ae1653a5a49275d
+ok=7 changed=0 unreachable=0 failed=0 skipped=0 rescued=0 ignored=0
+
+Conclusion:
+The GitHub Actions deployment completed successfully.
+Ansible reported zero changes and zero failures.
