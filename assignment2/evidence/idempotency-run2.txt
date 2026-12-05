@@ -1,0 +1,37 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[WARNING]: While constructing a mapping from /home/ec2-user/acs730-coursework/a
+ssignment2/ansible/inventory/assignment2.aws_ec2.yml, line 2, column 1, found a
+duplicate dict key (filters). Using last defined value only.
+
+PLAY [Configure ACS730 Lab 6 web servers] **************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+TASK [webserver : Install required packages] ***********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+TASK [webserver : Create application user] *************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+TASK [webserver : Create application directory] ********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+TASK [webserver : Install website template] ************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+TASK [webserver : Install systemd service] *************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+TASK [webserver : Enable and start the web service] ****************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-07ae1653a5a49275d]
+
+PLAY RECAP *********************************************************************
+i-07ae1653a5a49275d        : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

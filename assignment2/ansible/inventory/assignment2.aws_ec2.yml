@@ -1,0 +1,18 @@
+---
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+filters:
+filters:
+  "tag:Assignment": assignment2
+  "tag:Role": web
+  "tag:Name": acs730-assignment2-ansible-web
+  instance-state-name: running
+hostnames:
+  - instance-id
+compose:
+  ansible_host: instance_id
+keyed_groups:
+  - key: tags.Role
+    prefix: role
+    separator: "_"

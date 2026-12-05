@@ -1,0 +1,107 @@
+name: assignment2-deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assignment2/**'
+      - '.github/workflows/assignment2-deploy.yml'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply Assignment 2 Terraform and configure web instances"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: Install Ansible and AWS dependencies
+        run: |
+          python3 -m pip install --quiet "ansible-core>=2.16" boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+
+      - name: Install the SSM Session Manager plugin
+        run: |
+          curl -sSfL -o /tmp/ssm.deb \
+            "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb"
+          sudo dpkg -i /tmp/ssm.deb
+          session-manager-plugin --version
+
+      - name: Terraform init
+        working-directory: assignment2/terraform
+        run: terraform init -input=false
+
+      - name: Terraform validate
+        working-directory: assignment2/terraform
+        run: terraform validate
+
+      - name: Terraform plan
+        working-directory: assignment2/terraform
+        run: terraform plan -input=false
+
+      - name: Terraform apply
+        if: ${{ inputs.apply == true }}
+        working-directory: assignment2/terraform
+        run: terraform apply -input=false -auto-approve
+
+      - name: Check dynamic inventory
+        if: ${{ inputs.apply == true }}
+        working-directory: assignment2/ansible
+        run: |
+          ansible-inventory -i inventory/assignment2.aws_ec2.yml --graph
+
+      - name: Wait for SSM and configure Assignment 2 instances
+        if: ${{ inputs.apply == true }}
+        working-directory: assignment2/ansible
+        run: |
+          set -o pipefail
+          ready=false
+
+          for i in $(seq 1 30); do
+            if ansible -i inventory/assignment2.aws_ec2.yml role_web \
+              -m ansible.builtin.ping; then
+              ready=true
+              break
+            fi
+            echo "Waiting for Assignment 2 SSM connectivity ($i/30)"
+            sleep 10
+          done
+
+          if [ "$ready" != true ]; then
+            echo "Assignment 2 instances did not become reachable through SSM."
+            exit 1
+          fi
+
+          ansible-playbook -i inventory/assignment2.aws_ec2.yml \
+            site.yml -l role_web

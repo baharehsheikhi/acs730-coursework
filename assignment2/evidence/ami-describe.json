@@ -1,0 +1,24 @@
+{
+    "ImageId": "ami-0312894e9cb26a4e9",
+    "Name": "acs730-assignment2-golden-20261205-013944",
+    "State": "available",
+    "CreationDate": "2026-12-05T01:41:53.000Z",
+    "Tags": [
+        {
+            "Key": "Role",
+            "Value": "web"
+        },
+        {
+            "Key": "Assignment",
+            "Value": "assignment2"
+        },
+        {
+            "Key": "Name",
+            "Value": "acs730-assignment2-golden-20261205-013944"
+        },
+        {
+            "Key": "Project",
+            "Value": "acs730"
+        }
+    ]
+}
