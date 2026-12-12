@@ -1,0 +1,29 @@
+Lab 7 successful deployment
+Sat Dec 12 00:51:24 UTC 2026
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/acs730-lab4   2/2     2            2           50m
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/acs730-lab4-569f85c7-28pgz   1/1     Running   0          7m51s
+pod/acs730-lab4-569f85c7-s79bb   1/1     Running   0          8m1s
+
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/acs730-lab4   NodePort   10.96.224.103   <none>        8000:30080/TCP   49m
+
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sat, 12 Dec 2026 00:51:24 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 27
+
+ACS730 Lab 4 -- version v1
+
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sat, 12 Dec 2026 00:51:24 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 31
+
+{"status":"ok","version":"v1"}
