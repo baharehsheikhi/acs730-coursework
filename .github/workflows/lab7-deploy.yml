@@ -1,0 +1,50 @@
+name: Lab 7 Kubernetes Deployment
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lab4/**'
+      - 'lab7/**'
+      - '.github/workflows/lab7-deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build application image
+        run: |
+          IMAGE_TAG="sha-${GITHUB_SHA::7}"
+          docker build -t "acs730-lab4:${IMAGE_TAG}" lab4/
+          kind load docker-image "acs730-lab4:${IMAGE_TAG}" --name acs730
+          echo "IMAGE_TAG=${IMAGE_TAG}" >> "$GITHUB_ENV"
+
+      - name: Configure deployer identity
+        run: |
+          ./lab7/scripts/mint-deployer-kubeconfig.sh
+          echo "KUBECONFIG=$HOME/.kube/lab7-deployer.config" >> "$GITHUB_ENV"
+
+      - name: Apply Kubernetes manifests
+        run: |
+          kubectl apply -f lab7/k8s/deployment.yaml
+          kubectl apply -f lab7/k8s/service.yaml
+
+      - name: Update application image
+        run: |
+          kubectl set image deployment/acs730-lab4 \
+            flask-app="acs730-lab4:${IMAGE_TAG}" -n lab7
+
+      - name: Verify deployment rollout
+        run: |
+          kubectl rollout status deployment/acs730-lab4 -n lab7 --timeout=120s
+
+      - name: Smoke test application
+        run: |
+          curl --fail --retry 5 --retry-delay 3 http://localhost:30080/
+          curl --fail --retry 5 --retry-delay 3 http://localhost:30080/healthz

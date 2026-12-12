@@ -1,0 +1,22 @@
+ACS730 Lab 7 - Application responses
+Sat Dec 12 00:05:53 UTC 2026
+
+Root endpoint:
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sat, 12 Dec 2026 00:05:53 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 27
+
+ACS730 Lab 4 -- version v1
+
+Health endpoint:
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sat, 12 Dec 2026 00:05:53 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 31
+
+{"status":"ok","version":"v1"}

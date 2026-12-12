@@ -1,0 +1,36 @@
+Scaling from 2 to 4 replicas
+deployment.apps/acs730-lab4 scaled
+Waiting for deployment "acs730-lab4" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "acs730-lab4" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "acs730-lab4" rollout to finish: 3 of 4 updated replicas are available...
+deployment "acs730-lab4" successfully rolled out
+NAME                          READY   STATUS    RESTARTS   AGE
+acs730-lab4-9b5845fc4-cjlcf   1/1     Running   0          3m22s
+acs730-lab4-9b5845fc4-hzg6v   1/1     Running   0          10s
+acs730-lab4-9b5845fc4-lnzpd   1/1     Running   0          10s
+acs730-lab4-9b5845fc4-rr46q   1/1     Running   0          5m30s
+
+Pod recovery test
+Deleting pod: acs730-lab4-9b5845fc4-cjlcf
+pod "acs730-lab4-9b5845fc4-cjlcf" deleted
+pod/acs730-lab4-9b5845fc4-bxwws condition met
+pod/acs730-lab4-9b5845fc4-hzg6v condition met
+pod/acs730-lab4-9b5845fc4-lnzpd condition met
+pod/acs730-lab4-9b5845fc4-rr46q condition met
+NAME                          READY   STATUS    RESTARTS   AGE
+acs730-lab4-9b5845fc4-bxwws   1/1     Running   0          11s
+acs730-lab4-9b5845fc4-hzg6v   1/1     Running   0          21s
+acs730-lab4-9b5845fc4-lnzpd   1/1     Running   0          21s
+acs730-lab4-9b5845fc4-rr46q   1/1     Running   0          5m41s
+
+Scaling back to 2 replicas
+deployment.apps/acs730-lab4 scaled
+deployment "acs730-lab4" successfully rolled out
+NAME                          READY   STATUS        RESTARTS   AGE
+acs730-lab4-9b5845fc4-bxwws   1/1     Terminating   0          11s
+acs730-lab4-9b5845fc4-hzg6v   1/1     Terminating   0          21s
+acs730-lab4-9b5845fc4-lnzpd   1/1     Running       0          21s
+acs730-lab4-9b5845fc4-rr46q   1/1     Running       0          5m41s
+NAME                          READY   STATUS    RESTARTS   AGE
+acs730-lab4-9b5845fc4-lnzpd   1/1     Running   0          100s
+acs730-lab4-9b5845fc4-rr46q   1/1     Running   0          7m

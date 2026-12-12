@@ -1,0 +1,25 @@
+=== Before failed deployment ===
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+acs730-lab4   2/2     2            2           28m
+=== Deploy intentionally invalid image ===
+deployment.apps/acs730-lab4 image updated
+=== Expected rollout failure ===
+Waiting for deployment "acs730-lab4" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+Expected failure confirmed.
+=== Roll back ===
+deployment.apps/acs730-lab4 rolled back
+=== Verify successful rollback ===
+Waiting for deployment "acs730-lab4" rollout to finish: 1 old replicas are pending termination...
+deployment "acs730-lab4" successfully rolled out
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/acs730-lab4   2/2     2            2           28m
+
+NAME                              READY   STATUS        RESTARTS   AGE
+pod/acs730-lab4-9b5845fc4-lnzpd   1/1     Running       0          23m
+pod/acs730-lab4-9b5845fc4-rr46q   1/1     Running       0          28m
+pod/acs730-lab4-b6ddd7676-lrpcp   0/1     Terminating   0          31s
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     31 100     31   0      0  14438      0                              0100     31 100     31   0      0  12704      0                              0100     31 100     31   0      0  12464      0                              0
+{"status":"ok","version":"v1"}
