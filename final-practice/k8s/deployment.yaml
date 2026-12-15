@@ -21,10 +21,16 @@ spec:
       labels:
         app: acs730-web
     spec:
+      volumes:
+        - name: tmp
+          emptyDir: {}
       containers:
         - name: web
           image: acs730-web:final-practice
           imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           securityContext:
             runAsNonRoot: true
             runAsUser: 10001
