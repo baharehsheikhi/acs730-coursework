@@ -9,30 +9,49 @@ attention will be directed at Trivy going forward.
 You can read more here: 
 https://github.com/aquasecurity/tfsec/discussions/1994
 ======================================================
+
+Result #1 HIGH Topic encryption does not use a customer managed key. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  monitoring.tf:7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    6    resource "aws_sns_topic" "alerts" {
+    7  [   kms_master_key_id = "alias/aws/sns" ("alias/aws/sns")
+    8      name              = "${var.project}-alerts"
+    9    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-sns-topic-encryption-use-cmk
+      Impact Key management very limited when using default keys.
+  Resolution Use a CMK for SNS Topic encryption
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/sns/topic-encryption-use-cmk/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic#example-with-server-side-encryption-sse
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
   timings
   ──────────────────────────────────────────
-  disk i/o             25.722µs
-  parsing              961.855µs
-  adaptation           107.966µs
-  checks               8.135081ms
-  total                9.230624ms
+  disk i/o             55.563µs
+  parsing              1.236116ms
+  adaptation           143.263µs
+  checks               8.579532ms
+  total                10.014474ms
 
   counts
   ──────────────────────────────────────────
   modules downloaded   0
   modules processed    1
-  blocks processed     12
-  files read           1
+  blocks processed     16
+  files read           3
 
   results
   ──────────────────────────────────────────
-  passed               3
+  passed               4
   ignored              4
   critical             0
-  high                 0
+  high                 1
   medium               0
   low                  0
 
-
-No problems detected!
+  4 passed, 4 ignored, 1 potential problem(s) detected.
 

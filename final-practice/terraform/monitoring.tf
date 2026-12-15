@@ -4,7 +4,8 @@ variable "monitored_instance_id" {
 }
 
 resource "aws_sns_topic" "alerts" {
-  name = "${var.project}-alerts"
+  kms_master_key_id = "alias/aws/sns"
+  name              = "${var.project}-alerts"
 }
 
 resource "aws_cloudwatch_metric_alarm" "instance_health" {
