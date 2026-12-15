@@ -4,7 +4,7 @@ variable "monitored_instance_id" {
 }
 
 resource "aws_sns_topic" "alerts" {
-  kms_master_key_id = "alias/aws/sns"
+  kms_master_key_id = aws_kms_key.sns.arn
   name              = "${var.project}-alerts"
 }
 
@@ -25,4 +25,10 @@ resource "aws_cloudwatch_metric_alarm" "instance_health" {
   }
 
   alarm_actions = [aws_sns_topic.alerts.arn]
+}
+
+resource "aws_kms_key" "sns" {
+  description             = "Customer-managed encryption key for SNS"
+  enable_key_rotation     = true
+  deletion_window_in_days = 7
 }
