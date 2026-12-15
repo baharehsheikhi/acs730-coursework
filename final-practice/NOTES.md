@@ -1,9 +1,4 @@
-# Final Practice -- Notes
+# Monitoring
 
-## Task 5: the monitoring signal
-
-<!-- Replace this line with one sentence naming the signal your alarm or panel
-     watches, and what it would have told you about the broken Deployment in
-     Task 2 had it existed beforehand. -->
-
-TODO
+The EC2 StatusCheckFailed metric would have helped determine whether the broken deployment was caused by an underlying infrastructure failure, although it cannot directly detect Kubernetes Pod readiness failures.
+I selected a threshold of one failed status check for two consecutive 60-second periods to detect persistent infrastructure failures while reducing transient alerts.
