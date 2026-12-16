@@ -1,0 +1,2 @@
+
+An error occurred (NoSuchEntity) when calling the GetPolicy operation: Policy arn:aws:iam::770670908864:policy/acs730-lab8-deploy was not found.

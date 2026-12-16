@@ -1,0 +1,3 @@
+terraform	fail	7s	https://github.com/baharehsheikhi/acs730-coursework/actions/runs/49699979444/job/153094636789	
+tfsec	fail	6s	https://github.com/baharehsheikhi/acs730-coursework/actions/runs/49699979367/job/153094635463	
+static-checks	pass	10s	https://github.com/baharehsheikhi/acs730-coursework/actions/runs/49699979587/job/153094636733	
